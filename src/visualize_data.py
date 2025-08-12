@@ -40,7 +40,7 @@ def plot_sales_analysis(df, start_date=None, end_date=None):
     if start_date and end_date:
         plt.savefig(f"outputs/graficos/vendas_semanais_filtradas_{start_date}_{end_date}.png")
     else:
-        plt.savefig("outputs/graficos/vendas_semanais.png")
+        plt.savefig("outputs/graficos/vendas_totais.png")
     plt.close()
 
     # gráfico 2: impacto de feriados nas vendas
