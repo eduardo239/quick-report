@@ -2,6 +2,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 from matplotlib.dates import DateFormatter # Para formatar datas no gráfico
+import matplotlib.dates as mdates
 
 def plot_sales_analysis(df, start_date=None, end_date=None):
     """
@@ -20,7 +21,9 @@ def plot_sales_analysis(df, start_date=None, end_date=None):
         df_filtered = df  # Usa todos os dados se não houver filtro
 
     # Configura o gráfico
-    plt.figure(figsize=(12, 6))
+    plt.figure(figsize=(15, 6))
+    sns.set_style("whitegrid") # Fundo com grid
+    # barplot ou lineplot
     sns.lineplot(
         data=df_filtered,
         x='Date',
@@ -32,7 +35,13 @@ def plot_sales_analysis(df, start_date=None, end_date=None):
 
     # Formata o eixo X para mostrar datas de forma legível
     plt.gca().xaxis.set_major_formatter(DateFormatter('%d-%m-%Y'))  # Formato DD-MM-AAAA
-    plt.xticks(rotation=45)
+    # Mostra uma label a cada 2 semanas (ou ajuste conforme necessidade)
+    plt.gca().xaxis.set_major_locator(mdates.WeekdayLocator(interval=2))
+    plt.xticks(
+        rotation=45,
+        fontsize=10,
+        ha='right' # alinhamento horizontal
+    )
     plt.title(f'Vendas Semanais ({start_date} a {end_date})' if start_date else 'Vendas Semanais (Todo o Período)')
     plt.tight_layout()
 
